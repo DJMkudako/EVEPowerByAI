@@ -1,0 +1,53 @@
+{
+  "ui_elements": [
+    {
+      "name": "任务完成弹窗",
+      "description": "绿色背景 + 白色勾号 + 文字'任务完成'",
+      "meaning": "当前任务已结束，可领取奖励",
+      "action": "click(0.5, 0.6)",
+      "confidence_threshold": 0.85
+    },
+    {
+      "name": "敌人锁定框",
+      "description": "红色边框 + 三角形箭头指向目标",
+      "meaning": "当前舰船已锁定敌方单位",
+      "action": "attack",
+      "confidence_threshold": 0.9
+    },
+    {
+      "name": "跃迁中动画",
+      "description": "旋转星轨特效 + 文字'正在跃迁...'",
+      "meaning": "舰船正在跃迁，禁止其他操作",
+      "action": "wait",
+      "confidence_threshold": 0.95
+    },
+    {
+      "name": "星系加载屏",
+      "description": "黑屏 + 进度条（0%~100%）",
+      "meaning": "新星系正在加载，等待完成",
+      "action": "wait",
+      "confidence_threshold": 0.8
+    },
+    {
+      "name": "血量低于30%",
+      "description": "HP 条红色闪烁 + 数值 < 30",
+      "meaning": "舰船濒危，应立即撤离或治疗",
+      "action": "escape",
+      "confidence_threshold": 0.92
+    },
+    {
+      "name": "护盾归零",
+      "description": "Shield 条消失 + 灰色背景",
+      "meaning": "护盾已耗尽，装甲直接受伤",
+      "action": "retreat",
+      "confidence_threshold": 0.9
+    },
+    {
+      "name": "靠港完成",
+      "description": "弹窗'已停靠' + 舰船静止",
+      "meaning": "成功进入空间站，可补给/维修",
+      "action": "refuel",
+      "confidence_threshold": 0.88
+    }
+  ]
+}

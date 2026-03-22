@@ -1,0 +1,16 @@
+# EVE AI Template Locator 依赖列表
+# 安装命令: pip install -r requirements.txt
+
+# 图像处理
+opencv-python==4.8.1.78
+
+# OCR引擎
+paddlepaddle==3.0.0
+paddleocr==3.4.0
+
+# Windows窗口操作
+pywin32==306
+uiautomation==2.0.29
+
+# 数值计算
+numpy==1.24.3

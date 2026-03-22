@@ -1,0 +1,32 @@
+[
+  {
+    "id": "enemy_approach_warning",
+    "condition": {
+      "any_agent": {
+        "neighbors": {
+          "$elemMatch": {
+            "hostile": true,
+            "distance": { "$lt": "10" }
+          }
+        }
+      }
+    },
+    "action": {
+      "notify_nearby": {
+        "filter": { "location_distance": { "$lt": "20" } },
+        "command": "prepare_evacuate",
+        "reason": "敌舰逼近，预计{{arrival_minutes}}分钟抵达"
+      }
+    }
+  },
+  {
+    "id": "low_hp_escape",
+    "condition": { "hp": { "$lt": 30 } },
+    "action": { "command": "escape", "reason": "HP<30%，紧急撤离" }
+  },
+  {
+    "id": "warp_complete_auto_mine",
+    "condition": { "state": "idle", "last_action": "warp", "time_since_warp": { "$gt": 5 } },
+    "action": { "command": "start_mining", "reason": "跃迁完成，开始采矿" }
+  }
+]

@@ -1,0 +1,267 @@
+================================================================================
+EVE AI 多智能体自动化系统 - 完整环境配置清单
+================================================================================
+生成时间：2026-03-20
+项目路径：D:\workSpace\eve_ai
+Python 版本：3.9.15
+操作系统：Windows
+
+================================================================================
+一、核心运行环境
+================================================================================
+
+1. Python 解释器
+   版本：3.9.15
+   来源：Miniconda
+   命令：python --version
+
+2. Java JDK
+   版本：OpenJDK 1.8.0_482 (Corretto)
+   用途：可选，用于某些 Java 工具集成
+   命令：java -version
+
+================================================================================
+二、Python 依赖包（已安装）
+================================================================================
+
+【核心通信与数据】
+├─ requests           == 2.31.0    # HTTP 请求库
+├─ json-logic         == 0.7.0a0   # 规则引擎（JSON Logic 实现）
+└─ numpy              >= 1.24.0    # 数值计算（实际版本：2.0.2）
+
+【数据库与消息队列】
+├─ redis              == 5.0.1     # Redis Python 客户端
+└─ Redis Server       == 3.0.504   # Redis 服务器（已手动安装）✅
+
+【GUI 自动化】
+├─ pyautogui          == 0.9.54    # 鼠标键盘模拟
+├─ pywin32            == 306       # Windows API（窗口截图用）
+└─ Pillow             == 10.2.0    # 图像处理（PIL Fork）
+
+【计算机视觉】
+└─ opencv-python-headless == 4.10.0.84  # OpenCV（无 GUI 版）
+
+【状态机与逻辑】
+└─ transitions        == 0.9.0     # 有限状态机库
+
+【Web 服务】
+└─ flask              == 3.0.0     # Web 框架（中央调度器用）
+
+【系统监控】
+└─ psutil             == 6.0.0     # 进程与系统监控
+
+【间接依赖（自动安装）】
+├─ async-timeout      == 5.0.1     # Redis 异步超时
+├─ Werkzeug           == 3.1.6     # Flask WSGI 工具
+├─ Jinja2             == 3.1.6     # Flask 模板引擎
+├─ MarkupSafe         == 3.0.3     # Jinja2 安全标记
+├─ click              == 8.1.8     # Flask 命令行
+├─ itsdangerous       == 2.2.0     # Flask 签名
+├─ blinker            == 1.9.0     # Flask 信号
+├─ importlib-metadata == 8.7.1     # 元数据导入
+├─ zipp               == 3.23.0    # Zip 文件处理
+├─ MouseInfo          == 0.1.3     # PyAutoGUI 鼠标信息
+├─ PyGetWindow        == 0.0.9     # PyAutoGUI 窗口管理
+├─ PyMsgBox           == 2.0.1     # PyAutoGUI 消息框
+├─ PyRect             == 0.2.0     # PyAutoGUI 矩形计算
+├─ PyScreeze          == 1.0.1     # PyAutoGUI 截图
+├─ PyTweening         == 1.2.0     # PyAutoGUI 缓动
+└─ pyperclip          == 1.11.0    # PyAutoGUI 剪贴板
+
+================================================================================
+三、外部服务依赖
+================================================================================
+
+【Redis 服务器】✅ 已安装
+版本：3.0.504 (64 位)
+状态：Windows 服务运行中 (STATE: RUNNING)
+验证：redis-cli ping → PONG ✅
+用途：多 Agent 消息队列、状态同步、分布式锁
+端口：6379
+
+【LM Studio】⭐ 必需（待安装）
+用途：本地 LLM 推理服务（Qwen3-VL-2B-Instruct）
+下载地址：https://lmstudio.ai/
+默认 API 地址：http://localhost:1234
+模型：Qwen3-VL-2B-Instruct-GGUF (Q4_K_M)
+显存占用：~6.2GB
+
+【游戏窗口/模拟器】
+用途：EVE Online 运行环境
+选项：
+  - MuMu 模拟器（推荐）
+  - 雷电模拟器
+  - 原生 Windows 窗口（EVE Online 客户端）
+
+================================================================================
+四、可选工具（阶段 3 需要）
+================================================================================
+
+【ADB (Android Debug Bridge)】
+用途：直接控制安卓模拟器
+安装：下载 Android SDK Platform Tools
+     https://developer.android.com/studio/releases/platform-tools
+验证：adb version
+
+【NSSM (Non-Sucking Service Manager)】
+用途：将 Agent 注册为 Windows 服务
+安装：下载 https://nssm.cc/download
+验证：nssm version
+
+【PaddleOCR（可选增强）】
+用途：中文文字识别（比模板匹配更精确）
+安装：pip install paddlepaddle paddleocr
+注意：当前未安装，按需添加
+
+================================================================================
+五、项目文件结构
+================================================================================
+
+D:\workSpace\eve_ai\
+├── agents/                     # Agent 核心代码
+│   ├── agent_core.py          # 主循环（LLM + 执行）
+│   ├── state_machine.py       # 状态机（transitions 库）
+│   └── keyframe_detector.py   # 关键帧检测（OpenCV）
+├── config/                     # 配置文件
+│   ├── rules.json             # 规则引擎配置
+│   └── ui_knowledge.json      # UI 元素知识库
+├── orchestrator/               # 中央调度器
+│   └── app.py                 # Flask + Redis Pub/Sub
+├── utils/                      # 工具函数
+│   ├── screenshot.py          # 窗口截图
+│   └── logger.py              # 日志系统（待创建）
+├── scripts/                    # 辅助脚本
+│   ├── test_environment.py    # 环境检查
+│   └── install_dependencies.bat # 一键安装
+├── docs/                       # 文档
+│   ├── environment_check_report.md
+│   └── requirements_validation_report.md
+├── logs/                       # 运行日志（运行时生成）
+├── screenshots/                # 截图缓存（运行时生成）
+├── requirements.txt            # 依赖清单
+└── 环境配置.txt                # 本文件
+
+================================================================================
+六、环境验证命令
+================================================================================
+
+【快速验证】
+cd D:\workSpace\eve_ai
+python scripts\test_environment.py
+
+【手动验证各组件】
+# Python 包
+python -c "import cv2; print('OpenCV:', cv2.__version__)"
+python -c "import pyautogui; print('PyAutoGUI OK')"
+python -c "import win32gui; print('PyWin32 OK')"
+python -c "from PIL import Image; print('Pillow OK')"
+python -c "import transitions; print('Transitions OK')"
+python -c "import flask; print('Flask OK')"
+python -c "import redis; print('Redis-py:', redis.__version__)"
+python -c "import json_logic; print('JSON Logic OK')"
+python -c "import psutil; print('PSUtil OK')"
+python -c "import requests; print('Requests:', requests.__version__)"
+
+# Redis 服务器
+redis-cli ping
+
+# LM Studio API
+curl http://localhost:1234/v1/models
+
+================================================================================
+七、快速启动指南
+================================================================================
+
+【步骤 1：启动 Redis】
+redis-server --service-start
+redis-cli ping  # 验证：应返回 PONG
+
+【步骤 2：启动 LM Studio】
+1. 打开 LM Studio
+2. 加载模型：Qwen3-VL-2B-Instruct-GGUF (Q4_K_M)
+3. 开启 Local Server（默认端口 1234）
+
+【步骤 3：启动单个 Agent】
+cd D:\workSpace\eve_ai
+python agents\agent_core.py --id miner_01 --location "艾玛帝国"
+
+【步骤 4：启动中央调度器（新终端）】
+cd D:\workSpace\eve_ai
+python orchestrator\app.py
+
+【步骤 5：查看 Agent 状态】
+curl http://localhost:5000/status
+
+================================================================================
+八、故障排查
+================================================================================
+
+【问题 1：导入错误】
+解决：pip install -r requirements.txt
+
+【问题 2：Redis 连接失败】
+解决：
+  1. 确认 Redis 服务已启动：sc query Redis
+  2. 重启服务：redis-server --service-restart
+  3. 检查防火墙是否放行 6379 端口
+
+【问题 3：LM Studio 无法访问】
+解决：
+  1. 确认 LM Studio 已启动并加载模型
+  2. 检查 Local Server 是否开启
+  3. 验证：curl http://localhost:1234/v1/models
+
+【问题 4：窗口截图失败】
+解决：
+  1. 确认模拟器/游戏窗口已打开
+  2. 检查窗口标题是否与代码中一致
+  3. 以管理员身份运行 Python
+
+【问题 5：显存不足】
+解决：
+  1. 关闭其他占用显存的程序
+  2. 使用更小的量化版本（如 Q3_K_S）
+  3. 减少同时运行的 Agent 数量
+
+================================================================================
+九、版本兼容性说明
+================================================================================
+
+✅ 已验证兼容的版本组合：
+- Python 3.9.15 + Windows 10/11
+- opencv-python-headless 4.10.0.84
+- pywin32 306
+- redis 5.0.1
+- flask 3.0.0
+
+⚠️ 注意事项：
+1. json-logic 使用 0.7.0a0（alpha 版），稳定版为 0.6.3
+2. opencv 使用 headless 版（无 GUI 依赖），适合服务器环境
+3. pyautogui 在高分辨率屏幕可能需要 DPI 缩放配置
+
+================================================================================
+十、下一步建议
+================================================================================
+
+✅ 已完成：
+- [x] Python 环境搭建
+- [x] 所有依赖包安装
+- [ ] Redis 服务器安装（需手动）
+- [ ] LM Studio 模型加载（需手动）
+
+📋 待完善（阶段 1）：
+- [ ] 增强 state_machine.py（持久化 + 防抖 + 超时）
+- [ ] 增强 keyframe_detector.py（集成 PaddleOCR）
+- [ ] 增强 agent_core.py（规则引擎 + 远程指令 + 日志）
+- [ ] 创建日志系统 utils/logger.py
+- [ ] 扩充 UI 知识库至 30+ 个元素
+
+🎯 长期目标（阶段 2-3）：
+- [ ] 多 Agent 协同（2 个以上窗口）
+- [ ] Windows 服务注册（开机自启）
+- [ ] 微信报警集成
+- [ ] 定时任务配置
+
+================================================================================
+文档结束
+================================================================================
