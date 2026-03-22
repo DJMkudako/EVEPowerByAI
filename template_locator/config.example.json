@@ -1,0 +1,16 @@
+{
+  "ocr": {
+    "enabled": true,
+    "precision": "高",
+    "location": {
+      "x": 80,
+      "y": 50,
+      "w": 110,
+      "h": 40
+    }
+  },
+  "weixin": {
+    "enabled": false,
+    "target": "文件传输助手"
+  }
+}

@@ -172,6 +172,48 @@ template_locator/
 - 优化启动方式：双击直接启动，无CMD窗口闪现
 - 添加防多开功能：自动检测并激活已有窗口
 
+## 对外部署注意事项
+
+### 1. 安全警告
+
+**微信自动化风险**：
+- 使用自动化工具可能违反微信用户协议
+- 可能导致微信账号被限制或封禁
+- 建议仅用于个人小号，勿用于重要账号
+
+**隐私保护**：
+- `gui_config.json` 包含敏感配置，不要提交到公开仓库
+- `match_results/` 目录包含游戏截图，定期清理
+
+### 2. 首次部署步骤
+
+```bash
+# 1. 克隆仓库
+git clone https://github.com/DJMkudako/EVEPowerByAI.git
+cd EVEPowerByAI/template_locator
+
+# 2. 安装依赖
+pip install -r requirements.txt
+
+# 3. 复制配置模板
+cp config.example.json gui_config.json
+
+# 4. 准备模板图片
+# 将游戏截图放入 templates/ 目录
+
+# 5. 启动程序
+eve红白报警工具.bat
+```
+
+### 3. 生产环境建议
+
+- **禁用微信分享**：如需使用，建议改用邮件/钉钉等更安全的通知方式
+- **定期清理截图**：`match_results/` 目录会占用大量磁盘空间
+- **使用虚拟环境**：避免依赖冲突
+- **设置开机自启**：可配置 Windows 任务计划程序
+
 ## 许可证
 
 本项目仅供学习研究使用。
+
+**免责声明**：使用本工具产生的任何后果（包括但不限于账号封禁、游戏处罚）由使用者自行承担。
